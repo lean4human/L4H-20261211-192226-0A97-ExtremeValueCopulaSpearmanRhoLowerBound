@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mu_C$ be the probability measure on $[0,1]^2$ with distribution function $C(u,v)=\\mu_C([0,u]\\times[0,v])$ and two uniform margins on $[0,1]$. Extreme-value copulas satisfy max-stability for all unit-square coordinates and every positive real exponent.",
+      "id": "probability-and-uniform-margins",
+      "lean_fragment": "  ∀ μ : Measure (ℝ × ℝ),\n    let uniform : Measure ℝ := volume.restrict (Icc 0 1)\n    let copula : ℝ → ℝ → ℝ := fun u v ↦ (μ (Iic u ×ˢ Iic v)).toReal\n    IsProbabilityMeasure μ →\n    μ.map Prod.fst = uniform →\n    μ.map Prod.snd = uniform →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu_C$ be the probability measure on $[0,1]^2$ with distribution function $C(u,v)=\\mu_C([0,u]\\times[0,v])$ and two uniform margins on $[0,1]$. Extreme-value copulas satisfy max-stability for all unit-square coordinates and every positive real exponent.",
+      "id": "copula-distribution-function",
+      "lean_fragment": "    let copula : ℝ → ℝ → ℝ := fun u v ↦ (μ (Iic u ×ˢ Iic v)).toReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu_C$ be the probability measure on $[0,1]^2$ with distribution function $C(u,v)=\\mu_C([0,u]\\times[0,v])$ and two uniform margins on $[0,1]$. Extreme-value copulas satisfy max-stability for all unit-square coordinates and every positive real exponent.\n\n$$C(u^r,v^r)=C(u,v)^r \\qquad (u,v\\in[0,1],\\ r>0).$$",
+      "id": "max-stability",
+      "lean_fragment": "    (∀ u v r : ℝ, u ∈ Icc 0 1 → v ∈ Icc 0 1 → 0 < r →\n      copula (u ^ r) (v ^ r) = (copula u v) ^ r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kendall’s tau and Spearman’s rho are computed from that same measure.\n\n$$\\tau(C)=4\\int_{[0,1]^2} C(u,v)\\,d\\mu_C(u,v)-1,\\qquad \\rho(C)=12\\int_{[0,1]^2} uv\\,d\\mu_C(u,v)-3.$$",
+      "id": "kendall-tau",
+      "lean_fragment": "    let tau : ℝ := 4 * (∫ p : ℝ × ℝ, copula p.1 p.2 ∂μ) - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kendall’s tau and Spearman’s rho are computed from that same measure.\n\n$$\\tau(C)=4\\int_{[0,1]^2} C(u,v)\\,d\\mu_C(u,v)-1,\\qquad \\rho(C)=12\\int_{[0,1]^2} uv\\,d\\mu_C(u,v)-3.$$",
+      "id": "spearman-rho",
+      "lean_fragment": "    let rho : ℝ := 12 * (∫ p : ℝ × ℝ, p.1 * p.2 ∂μ) - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lower inequality of Conjecture C Two asserts that for every bivariate extreme-value copula $C$,\n\n$$\\frac{3\\,\\tau(C)}{2+\\tau(C)}\\le \\rho(C).$$",
+      "id": "universal-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ μ : Measure (ℝ × ℝ),\n    let uniform : Measure ℝ := volume.restrict (Icc 0 1)\n    let copula : ℝ → ℝ → ℝ := fun u v ↦ (μ (Iic u ×ˢ Iic v)).toReal\n    IsProbabilityMeasure μ →\n    μ.map Prod.fst = uniform →\n    μ.map Prod.snd = uniform →\n    (∀ u v r : ℝ, u ∈ Icc 0 1 → v ∈ Icc 0 1 → 0 < r →\n      copula (u ^ r) (v ^ r) = (copula u v) ^ r) →\n    let tau : ℝ := 4 * (∫ p : ℝ × ℝ, copula p.1 p.2 ∂μ) - 1\n    let rho : ℝ := 12 * (∫ p : ℝ × ℝ, p.1 * p.2 ∂μ) - 3\n    3 * tau / (2 + tau) ≤ rho",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4bf76fdd95a07c2187ec82f96244a00a664fbcb7",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the lower inequality for every bivariate extreme-value copula using a probability measure with uniform margins. Both rank correlations are computed from that measure.",
+      "credit": "Manuela Schreyer, Roland Paulin and Wolfgang Trutschnig proposed the inequality as the lower part of Conjecture C Two. Thomas Mroz and Wolfgang Trutschnig proved it in Theorem Three dot Three of their 2018 preprint.",
+      "motivation": "Kendall’s tau and Spearman’s rho measure different aspects of dependence. For bivariate extreme-value copulas, this lower bound limits how small Spearman’s rho can be for a given Kendall’s tau.",
+      "statement": "The lower inequality of Conjecture C Two asserts that for every bivariate extreme-value copula $C$,\n\n$$\\frac{3\\,\\tau(C)}{2+\\tau(C)}\\le \\rho(C).$$",
+      "title": "Spearman’s rho lower bound for bivariate extreme-value copulas"
+    },
+    "zh": {
+      "contribution": "形式化目标用具有均匀边缘的概率测度和极大稳定性刻画二元极值 Copula，由同一测度计算两个秩相关，并对每个此类 Copula 陈述下界。",
+      "credit": "Manuela Schreyer、Roland Paulin 和 Wolfgang Trutschnig 在猜想 C 二中提出这条下界。Thomas Mroz 和 Wolfgang Trutschnig 在二〇一八年预印本的定理三点三中证明了它。",
+      "motivation": "Kendall 秩相关与 Spearman 秩相关刻画依赖关系的不同方面。对二元极值 Copula，这条下界约束了给定 Kendall 秩相关时 Spearman 秩相关的取值。",
+      "statement": "猜想 C 二的左侧不等式断言，每个二元极值 Copula $C$ 都满足\n\n$$\\frac{3\\,\\tau(C)}{2+\\tau(C)}\\le \\rho(C).$$",
+      "title": "二元极值 Copula 的 Spearman 秩相关下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192226-0A97-ExtremeValueCopulaSpearmanRhoLowerBound",
+  "review_scope": {
+    "boundary_cases": "The uniform marginals give the endpoint values of the copula while allowing singular joint laws. Positive powers preserve zero and one. The denominator is positive since Kendall’s tau is at least minus one.",
+    "correspondence": {
+      "conclusion": "Three times Kendall’s tau divided by two plus Kendall’s tau is at most Spearman’s rho for the same law.",
+      "correspondence": "Both uniform marginals concentrate the law on the unit square. This identifies the lower rectangle masses and both full-plane integrals with their unit-square counterparts. Max-stability describes exactly the extreme-value class.",
+      "definitions": "Equations One and Two define the correlations from the copula and its doubly stochastic law. Section Two identifies that law by the masses of its closed lower rectangles.",
+      "hypotheses": "A real-plane probability law with both uniform unit-interval marginals represents a bivariate copula. Max-stability for all positive real exponents specifies the extreme-value subclass.",
+      "reviewer": "site-review-T2MWS-xLNZGRWhfq22dQgdrHCHkmDicyGC4es9sr2Ac",
+      "scope": "The target is the universal left-hand inequality of Conjecture C Two. The same conjecture specifies a separate upper inequality. Attainment at each Kendall value is an additional conclusion in the later written proof.",
+      "source_statement": "Section Six, printed page eighteen of arXiv version two, states Conjecture C Two for every extreme-value copula and gives a separate formula for its left-hand bound."
+    },
+    "dependencies": "The target imports Mathlib and defines its measure-based quantities locally. The original paper supplies the rank-correlation definitions. The later paper supplies the extreme-value characterization and written proof.",
+    "domains": "The measure lives on the real plane with almost all mass on the closed unit square. The stability quantifiers cover both unit-square coordinates and all strictly positive real exponents.",
+    "nonvacuity": "The product of the two uniform laws has the required marginals and a max-stable product copula. Both rank correlations vanish and the inequality is attained.",
+    "preparer": "site-publication-4bf76fdd95a07c2187ec82f96244a00a664fbcb7",
+    "reviewer": "site-review-T2MWS-xLNZGRWhfq22dQgdrHCHkmDicyGC4es9sr2Ac",
+    "source_sha256": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e",
+    "target_digest": "1ff9b38d0e5845c6df569030da94ee743e834aa705446edb5d314215dcc2f2cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manuela Schreyer",
+      "Roland Paulin",
+      "Wolfgang Trutschnig"
+    ],
+    "locator": "Section Six, printed page eighteen, left-hand inequality of Conjecture C Two. Equations One and Two on printed page two define the rank correlations.",
+    "path": "README.md",
+    "prior_credit": "Thomas Mroz and Wolfgang Trutschnig proved the lower inequality of Conjecture C Two in Theorem Three dot Three of their 2018 preprint, printed page six in version one.",
+    "revision": "4bf76fdd95a07c2187ec82f96244a00a664fbcb7",
+    "sha256": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e"
+  },
+  "source_digest": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e",
+  "sources": {
+    "README.md": {
+      "sha256": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\n\ndef wishpool_target_prop : Prop :=\n  ∀ μ : Measure (ℝ × ℝ),\n    let uniform : Measure ℝ := volume.restrict (Icc 0 1)\n    let copula : ℝ → ℝ → ℝ := fun u v ↦ (μ (Iic u ×ˢ Iic v)).toReal\n    IsProbabilityMeasure μ →\n    μ.map Prod.fst = uniform →\n    μ.map Prod.snd = uniform →\n    (∀ u v r : ℝ, u ∈ Icc 0 1 → v ∈ Icc 0 1 → 0 < r →\n      copula (u ^ r) (v ^ r) = (copula u v) ^ r) →\n    let tau : ℝ := 4 * (∫ p : ℝ × ℝ, copula p.1 p.2 ∂μ) - 1\n    let rho : ℝ := 12 * (∫ p : ℝ × ℝ, p.1 * p.2 ∂μ) - 3\n    3 * tau / (2 + tau) ≤ rho\n",
+    "state": "preparing",
+    "target_digest": "1ff9b38d0e5845c6df569030da94ee743e834aa705446edb5d314215dcc2f2cf"
+  },
+  "target_id": "proposition"
+}
