@@ -24,6 +24,30 @@
           "value": "该不等式用 Kendall 秩相关给出所有二元极值 Copula 的 Spearman 秩相关下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The uniform marginals give the endpoint values of the copula while allowing singular joint laws. Positive powers preserve zero and one. The denominator is positive since Kendall’s tau is at least minus one.",
+        "correspondence": {
+          "conclusion": "Three times Kendall’s tau divided by two plus Kendall’s tau is at most Spearman’s rho for the same law.",
+          "correspondence": "Both uniform marginals concentrate the law on the unit square. This identifies the lower rectangle masses and both full-plane integrals with their unit-square counterparts. Max-stability describes exactly the extreme-value class.",
+          "definitions": "Equations One and Two define the correlations from the copula and its doubly stochastic law. Section Two identifies that law by the masses of its closed lower rectangles.",
+          "hypotheses": "A real-plane probability law with both uniform unit-interval marginals represents a bivariate copula. Max-stability for all positive real exponents specifies the extreme-value subclass.",
+          "reviewer": "site-review-T2MWS-xLNZGRWhfq22dQgdrHCHkmDicyGC4es9sr2Ac",
+          "scope": "The target is the universal left-hand inequality of Conjecture C Two. The same conjecture specifies a separate upper inequality. Attainment at each Kendall value is an additional conclusion in the later written proof.",
+          "source_statement": "Section Six, printed page eighteen of arXiv version two, states Conjecture C Two for every extreme-value copula and gives a separate formula for its left-hand bound."
+        },
+        "dependencies": "The target imports Mathlib and defines its measure-based quantities locally. The original paper supplies the rank-correlation definitions. The later paper supplies the extreme-value characterization and written proof.",
+        "domains": "The measure lives on the real plane with almost all mass on the closed unit square. The stability quantifiers cover both unit-square coordinates and all strictly positive real exponents.",
+        "evidence": {
+          "audit_sha256": "d4877a7854b323ece4a3d1737623c8af1b47e87217793f165793654586b9796a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83599f105d1ba6ab325f843a08e8361c47b620a73bf4a8d5e2fbd7c89d4d8d76"
+        },
+        "nonvacuity": "The product of the two uniform laws has the required marginals and a max-stable product copula. Both rank correlations vanish and the inequality is attained.",
+        "preparer": "site-publication-4bf76fdd95a07c2187ec82f96244a00a664fbcb7",
+        "reviewer": "site-review-T2MWS-xLNZGRWhfq22dQgdrHCHkmDicyGC4es9sr2Ac",
+        "source_sha256": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e",
+        "target_digest": "1ff9b38d0e5845c6df569030da94ee743e834aa705446edb5d314215dcc2f2cf"
+      },
       "source": {
         "authors": [
           "Manuela Schreyer",
@@ -36,7 +60,7 @@
         "revision": "4bf76fdd95a07c2187ec82f96244a00a664fbcb7",
         "sha256": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ff9b38d0e5845c6df569030da94ee743e834aa705446edb5d314215dcc2f2cf"
     }
   }
