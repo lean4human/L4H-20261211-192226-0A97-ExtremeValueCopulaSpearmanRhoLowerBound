@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The closed square retains all endpoints. The uniform pushforwards give each coordinate endpoint zero probability.",
+      "clause": "probability-and-uniform-margins",
+      "conclusion": "The marginal conditions concentrate the law on the closed unit square, giving a doubly stochastic probability measure there.",
+      "definitions": "The uniform law is Lebesgue measure restricted to the closed unit interval, whose total mass is one.",
+      "dependencies": "The coordinate projections are Borel measurable, so their pushforwards identify the masses outside the unit interval.",
+      "hypotheses": "The measure is a probability measure and each of its coordinate pushforwards equals the same uniform law.",
+      "nonvacuity": "The product of two unit-interval uniform measures is a probability law meeting both marginal conditions.",
+      "quantifiers": "The target quantifies over every real-plane measure and imposes all three law conditions on that single measure.",
+      "scope_and_credit": "Section Two of Schreyer, Paulin and Trutschnig identifies the measure corresponding to a bivariate copula on printed pages three and four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a zero coordinate the rectangle has zero mass. At a unit coordinate the distribution function gives the other uniform coordinate.",
+      "clause": "copula-distribution-function",
+      "conclusion": "On the unit square this function equals the copula distribution function of the same doubly stochastic measure.",
+      "definitions": "The target takes the real value of the measure of the product of the two closed lower half-lines.",
+      "dependencies": "Finite probability mass makes the conversion to a real value exact, and the closed rectangles are Borel sets.",
+      "hypotheses": "The marginal conditions concentrate the measure on the square, where the lower half-lines cut out the paper’s closed lower rectangle.",
+      "nonvacuity": "For the independent uniform law a lower rectangle has probability equal to the product of its side lengths.",
+      "quantifiers": "The formula assigns a copula value to each pair of coordinates in the closed unit square for the quantified law.",
+      "scope_and_credit": "The definition is the formula for the corresponding measure in Section Two on printed page four of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive exponents preserve zero and one, and the uniform margins give the copula values at the boundary.",
+      "clause": "max-stability",
+      "conclusion": "The equality specifies the extreme-value subclass. Reciprocal positive-integer exponents give the characterization in the later paper.",
+      "definitions": "Max-stability equates the copula at the two powered coordinates with the powered value of the same copula.",
+      "dependencies": "Section Two of Mroz and Trutschnig states the standard extreme-value characterization. Its Pickands formula gives the real-exponent equality in the interior, and the copula boundary values supply the boundary equality.",
+      "hypotheses": "Both coordinates belong to the unit interval and the exponent is strictly positive, so the powered arguments stay in the square.",
+      "nonvacuity": "The product copula is max-stable for every strictly positive real exponent.",
+      "quantifiers": "The two coordinates range independently over the closed unit square, and the exponent ranges over all positive reals.",
+      "scope_and_credit": "Conjecture C Two names the extreme-value class. The later paper supplies the equivalent max-stability characterization used in this review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distribution function is continuous and bounded on the closed square. The definition admits singular joint laws.",
+      "clause": "kendall-tau",
+      "conclusion": "The Kendall quantity used in the numerator and denominator coincides with the statistic of the original copula.",
+      "definitions": "The target multiplies the integral of the copula distribution function by four and subtracts one, following Equation One.",
+      "dependencies": "The uniform marginals give the continuity bound for the copula. Its boundedness and the support of the probability law ensure integrability.",
+      "hypotheses": "The function and integration measure come from the same law, which is concentrated on the closed unit square.",
+      "nonvacuity": "For the product copula the integral is one quarter, giving a Kendall rank correlation of zero.",
+      "quantifiers": "For every eligible law the target defines Kendall’s rank correlation by integrating its distribution function over that law.",
+      "scope_and_credit": "Schreyer, Paulin and Trutschnig give the integral definition in Equation One on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate product remains bounded when the measure is carried by a curve, as for the comonotonic copula.",
+      "clause": "spearman-rho",
+      "conclusion": "The right-hand side of the lower inequality is precisely the Spearman statistic of the original copula.",
+      "definitions": "The target multiplies the integral of the coordinate product by twelve and subtracts three, following Equation Two.",
+      "dependencies": "The coordinate product is Borel measurable and bounded on the square. The support and finite mass justify the real-plane integral.",
+      "hypotheses": "The integral uses the same probability measure as the Kendall integral and both coordinates lie in the unit interval almost everywhere.",
+      "nonvacuity": "The independent uniform law has mixed moment one quarter, giving a Spearman rank correlation of zero.",
+      "quantifiers": "For every eligible law the target defines Spearman’s rank correlation from the mixed moment of its coordinates.",
+      "scope_and_credit": "Schreyer, Paulin and Trutschnig give the mixed-moment definition in Equation Two on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Kendall’s tau is at least minus one because the copula integral is nonnegative, so the denominator is strictly positive. Equality is allowed.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The ratio is at most Spearman’s rho, the non-strict left-hand inequality of Conjecture C Two.",
+      "definitions": "The lower expression divides three times Kendall’s tau by two plus Kendall’s tau, using the same value twice.",
+      "dependencies": "The target uses Mathlib and the definitions in the frozen file. The written proof covers the same class through its Pickands representation.",
+      "hypotheses": "The hypotheses give precisely the bivariate extreme-value class and both rank correlations are evaluated on the same measure.",
+      "nonvacuity": "The independent uniform product law satisfies every hypothesis and attains equality with both correlations zero.",
+      "quantifiers": "The inequality applies to every probability law with the stated uniform margins and max-stability, using its own two statistics.",
+      "scope_and_credit": "Schreyer, Paulin and Trutschnig proposed the lower inequality. Mroz and Trutschnig later proved it in Theorem Three dot Three. The upper inequality has its own problem record.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83599f105d1ba6ab325f843a08e8361c47b620a73bf4a8d5e2fbd7c89d4d8d76",
+  "repository": "lean4human/L4H-20261211-192226-0A97-ExtremeValueCopulaSpearmanRhoLowerBound",
+  "reviewer_operation": "site-review-T2MWS-xLNZGRWhfq22dQgdrHCHkmDicyGC4es9sr2Ac",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the universal lower part of Conjecture C Two as printed on page eighteen of the specified preprint. The law, both uniform margins, copula distribution function, max-stability hypothesis and both rank-correlation integrals account for the relevant definitions. The bound preserves the ratio, the direction and the allowance of equality. Mroz and Trutschnig’s Theorem Three dot Three explicitly confirms this lower part and also establishes sharpness.",
+  "source_digest": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e",
+  "target_id": "proposition"
+}
