@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-192226-0A97-ExtremeValueCopulaSpearmanRhoLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The lower inequality of Conjecture C Two asserts that for every bivariate extreme-value copula $C$,\n\n$$\\frac{3\\,\\tau(C)}{2+\\tau(C)}\\le \\rho(C).$$",
+          "title": "Spearman’s rho lower bound for bivariate extreme-value copulas",
+          "value": "This inequality gives a lower bound on Spearman’s rho from Kendall’s tau for every bivariate extreme-value copula."
+        },
+        "zh": {
+          "statement": "猜想 C 二的左侧不等式断言，每个二元极值 Copula $C$ 都满足\n\n$$\\frac{3\\,\\tau(C)}{2+\\tau(C)}\\le \\rho(C).$$",
+          "title": "二元极值 Copula 的 Spearman 秩相关下界",
+          "value": "该不等式用 Kendall 秩相关给出所有二元极值 Copula 的 Spearman 秩相关下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manuela Schreyer",
+          "Roland Paulin",
+          "Wolfgang Trutschnig"
+        ],
+        "locator": "Section Six, printed page eighteen, left-hand inequality of Conjecture C Two. Equations One and Two on printed page two define the rank correlations.",
+        "path": "README.md",
+        "prior_credit": "Thomas Mroz and Wolfgang Trutschnig proved the lower inequality of Conjecture C Two in Theorem Three dot Three of their 2018 preprint, printed page six in version one.",
+        "revision": "4bf76fdd95a07c2187ec82f96244a00a664fbcb7",
+        "sha256": "81d15171c237ac6dfdc5fcbbb3a3d8d680705d20977ad485586c4265a633518e"
+      },
+      "state": "preparing",
+      "target_digest": "1ff9b38d0e5845c6df569030da94ee743e834aa705446edb5d314215dcc2f2cf"
+    }
+  }
 }
